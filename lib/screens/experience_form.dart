@@ -239,7 +239,7 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
               // Started At
               TextFormField(
                 decoration: InputDecoration(
-                  hintText: 'YYYY-MM-DD atau Tahun (misal: 2023)',
+                  hintText: 'YYYY-MM-DD',
                   labelText: 'Tanggal Mulai',
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(5.0),

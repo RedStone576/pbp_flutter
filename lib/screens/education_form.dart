@@ -204,7 +204,7 @@ class _EducationFormPageState extends State<EducationFormPage> {
               // Started At (Year or Date)
               TextFormField(
                 decoration: InputDecoration(
-                  hintText: 'Tahun Mulai (misal: 2022) atau YYYY-MM-DD',
+                  hintText: 'Tahun Mulai (YYYY-MM-DD)',
                   labelText: 'Tahun / Waktu Mulai',
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(5.0),
