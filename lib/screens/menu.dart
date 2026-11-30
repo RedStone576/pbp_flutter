@@ -10,13 +10,15 @@ class MyHomePage extends StatelessWidget {
   final String kelas = "PBP E";
 
   final List<ItemHomepage> items = [
-    ItemHomepage("Lihat Proyek", Icons.folder, Colors.pink[300]!),
-    ItemHomepage("Tambah Proyek", Icons.add_circle, Colors.purple[300]!),
-    ItemHomepage("Lihat Edukasi", Icons.school, Colors.teal[300]!),
-    ItemHomepage("Tambah Edukasi", Icons.school_outlined, Colors.cyan[400]!),
-    ItemHomepage("Lihat Pengalaman", Icons.work, Colors.orange[300]!),
-    ItemHomepage("Tambah Pengalaman", Icons.work_outline, Colors.amber[600]!),
-    ItemHomepage("Logout", Icons.logout, Colors.blue[300]!),
+    ItemHomepage("Lihat Proyek", Icons.folder, Colors.pink[200]!),
+    ItemHomepage("Lihat Edukasi", Icons.school, Colors.pink[200]!),
+    ItemHomepage("Lihat Pengalaman", Icons.work, Colors.pink[200]!),
+
+    ItemHomepage("Tambah Proyek", Icons.add_circle, Colors.purple[200]!),
+    ItemHomepage("Tambah Edukasi", Icons.school_outlined, Colors.purple[200]!),
+    ItemHomepage("Tambah Pengalaman", Icons.work_outline, Colors.purple[200]!),
+
+    ItemHomepage("Logout", Icons.logout, Colors.blue[200]!),
   ];
 
   @override
