@@ -6,17 +6,23 @@
 > 
 > Ilham Firmansyah ([@RedStone576](https://github.com/redstone576)) - 2506532643, 06.00.12.01 - PBP E
 
-### NOTES
+## NOTES
 https://csui.cesilia.dev/pbp/
 
 ## Deployment
 - https://ilham.csui.me (web build)
 - https://ilham-naufal-portofolio.pws.cs.ui.ac.id (backend)
 
-# Local development
+## Local development
 
 - clone the previous Django project, setup venv, install the requirements, do the migrations, and run the server
 ```sh
+λ git clone https://github.com/RedStone576/pbp-django.git
+λ cd pbp-django
+λ python -m venv .venv
+λ source .venv/bin/activate
+λ pip install -r requirements.txt
+λ python manage.py migrate
 λ python manage.py runserver
 ```
 
