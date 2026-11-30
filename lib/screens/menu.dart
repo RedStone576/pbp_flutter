@@ -11,16 +11,19 @@ class MyHomePage extends StatelessWidget {
 
   final List<ItemHomepage> items = [
     ItemHomepage("Lihat Proyek", Icons.folder, Colors.pink[200]!),
+    ItemHomepage("Lihat Edukasi", Icons.school, Colors.pink[200]!),
+    ItemHomepage("Lihat Pengalaman", Icons.work, Colors.pink[200]!),
+
     ItemHomepage("Tambah Proyek", Icons.add_circle, Colors.purple[200]!),
-    ItemHomepage("Tambah Edukasi", Icons.school, Colors.teal[200]!),
+    ItemHomepage("Tambah Edukasi", Icons.school_outlined, Colors.purple[200]!),
+    ItemHomepage("Tambah Pengalaman", Icons.work_outline, Colors.purple[200]!),
+
     ItemHomepage("Logout", Icons.logout, Colors.blue[200]!),
   ];
 
   @override
   Widget build(BuildContext context) {
-    // Scaffold menyediakan struktur visual dasar halaman (AppBar, Body, SnackBar).
     return Scaffold(
-      // AppBar menampilkan bar bagian atas halaman aplikasi.
       appBar: AppBar(
         title: const Text(
           'MyPortfolio',
@@ -44,24 +47,22 @@ class MyHomePage extends StatelessWidget {
                   InfoCard(title: 'Class', content: kelas),
                 ],
               ),
-
               const SizedBox(height: 16.0),
-
               Center(
                 child: Column(
                   children: [
                     const Padding(
-                      padding: EdgeInsets.only(top: 16.0),
+                      padding: EdgeInsets.only(top: 16.0, bottom: 16.0),
                       child: Text(
-                        'Selamat datang di MyPortfolio Mobile!',
+                        'Welcome to MyPortfolio Mobile',
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 18.0,
                         ),
                       ),
                     ),
-
                     GridView.count(
+                      primary: true,
                       padding: const EdgeInsets.all(20),
                       crossAxisSpacing: 10,
                       mainAxisSpacing: 10,
@@ -84,7 +85,6 @@ class MyHomePage extends StatelessWidget {
 }
 
 class InfoCard extends StatelessWidget {
-  // Kartu informasi yang menampilkan judul (title) dan isi (content).
   final String title;
   final String content;
 
@@ -93,13 +93,10 @@ class InfoCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      // Memberikan efek bayangan kartu elevasi 2 unit.
       elevation: 2.0,
       child: Container(
-        // Menyesuaikan lebar kartu dengan proporsi layar (dibagi 3.5).
         width: MediaQuery.of(context).size.width / 3.5,
         padding: const EdgeInsets.all(16.0),
-        // Menyusun teks title dan content secara vertikal.
         child: Column(
           children: [
             Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),

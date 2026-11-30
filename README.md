@@ -11,10 +11,29 @@ https://csui.cesilia.dev/pbp/
 
 ## Deployment
 - https://ilham.csui.me (web build)
+- https://ilham-naufal-portofolio.pws.cs.ui.ac.id (backend)
+
+# Local development
+
+- clone the previous Django project, setup venv, install the requirements, do the migrations, and run the server
+```sh
+λ python manage.py runserver
+```
+
+- with the Django's port running: 
+```sh 
+λ flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:8000
+```
+
+- Generating JSON models: 
+```sh
+λ dart run build_runner build --delete-conflicting-outputs
+```
 
 ## Essay
 - Tugas 7: [./essay/tugas7.md](https://github.com/RedStone576/pbp_flutter/blob/master/essay/tugas7.md)
 - Tugas 8: [./essay/tugas8.md](https://github.com/RedStone576/pbp_flutter/blob/master/essay/tugas8.md)
+- Tugas 9: [./essay/tugas9.md](https://github.com/RedStone576/pbp_flutter/blob/master/essay/tugas9.md)
 
 ## Credits
 - PBP Fasilkom Ganjil 26/27

@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:pbp_flutter/screens/education_form.dart';
+import 'package:pbp_flutter/screens/education_list_screen.dart';
+import 'package:pbp_flutter/screens/experience_form.dart';
+import 'package:pbp_flutter/screens/experience_list_screen.dart';
 import 'package:pbp_flutter/screens/project_form.dart';
 import 'package:pbp_flutter/screens/project_list_screen.dart';
 import 'package:pbp_flutter/services/auth_state.dart';
 import 'package:pbp_flutter/widgets/auth_guard.dart';
 import 'package:provider/provider.dart';
-import 'package:pbp_flutter/screens/education_form.dart';
 
 class ItemHomepage {
   final String name;
@@ -22,21 +25,11 @@ class ItemCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      // Menggunakan warna dari masing-masing item.
       color: item.color,
       borderRadius: BorderRadius.circular(12),
       child: InkWell(
-        // Aksi ketika kartu ditekan oleh pengguna.
         onTap: () async {
-          // Navigate ke halaman yang sesuai
           if (item.name == "Lihat Proyek") {
-            ScaffoldMessenger.of(context)
-              ..hideCurrentSnackBar()
-              ..showSnackBar(
-                SnackBar(
-                  content: Text("Kamu telah menekan tombol ${item.name}!"),
-                ),
-              );
             Navigator.push(
               context,
               MaterialPageRoute(
@@ -49,6 +42,38 @@ class ItemCard extends StatelessWidget {
             Navigator.push(
               context,
               MaterialPageRoute(builder: (context) => const ProjectFormPage()),
+            );
+          } else if (item.name == "Lihat Edukasi") {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const EducationListScreen(),
+              ),
+            );
+          } else if (item.name == "Tambah Edukasi") {
+            final allowed = await ensureLoggedIn(context);
+            if (!allowed || !context.mounted) return;
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const EducationFormPage(),
+              ),
+            );
+          } else if (item.name == "Lihat Pengalaman") {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const ExperienceListScreen(),
+              ),
+            );
+          } else if (item.name == "Tambah Pengalaman") {
+            final allowed = await ensureLoggedIn(context);
+            if (!allowed || !context.mounted) return;
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const ExperienceFormPage(),
+              ),
             );
           } else if (item.name == "Logout") {
             final authState = context.read<AuthState>();
@@ -67,13 +92,6 @@ class ItemCard extends StatelessWidget {
                   const SnackBar(content: Text('Anda belum login.')),
                 );
             }
-          } else if (item.name == "Tambah Edukasi") {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => const EducationFormPage(),
-              ),
-            );
           }
         },
         child: Container(
