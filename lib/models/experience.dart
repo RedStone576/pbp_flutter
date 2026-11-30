@@ -16,7 +16,7 @@ class Experience {
     this.endedAt = '',
     this.starCount = 0,
     this.isStarred = false,
-    this.starredByNames = const [],
+    this.starredByNames = '',
   });
 
   factory Experience.fromJson(Map<String, dynamic> json) =>
@@ -49,8 +49,8 @@ class Experience {
   @JsonKey(includeToJson: false, defaultValue: false)
   final bool isStarred;
 
-  @JsonKey(includeToJson: false, defaultValue: <String>[])
-  final List<String> starredByNames;
+  @JsonKey(includeToJson: false, defaultValue: '')
+  final String starredByNames;
 
   Map<String, dynamic> toJson() => _$ExperienceToJson(this);
 }

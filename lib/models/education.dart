@@ -1,23 +1,23 @@
 import 'package:json_annotation/json_annotation.dart';
+
 part 'education.g.dart';
 
+/// Portfolio education entry synchronized with the Django REST Framework API.
 @JsonSerializable(fieldRename: FieldRename.snake)
 class Education {
   const Education({
     this.id,
-    
     required this.institution,
     required this.program,
     required this.field,
-    
     this.startedAt = '',
     this.starCount = 0,
     this.isStarred = false,
-    
-    this.starredByNames = const [],
+    this.starredByNames = '',
   });
 
-  factory Education.fromJson(Map<String, dynamic> json) => _$EducationFromJson(json);
+  factory Education.fromJson(Map<String, dynamic> json) =>
+      _$EducationFromJson(json);
 
   @JsonKey(includeToJson: false)
   final String? id;
@@ -35,8 +35,8 @@ class Education {
   @JsonKey(includeToJson: false, defaultValue: false)
   final bool isStarred;
 
-  @JsonKey(includeToJson: false, defaultValue: <String>[])
-  final List<String> starredByNames;
+  @JsonKey(includeToJson: false, defaultValue: '')
+  final String starredByNames;
 
   Map<String, dynamic> toJson() => _$EducationToJson(this);
 }
