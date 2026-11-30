@@ -56,7 +56,6 @@ class ApiClient {
     return Project.fromJson(decoded);
   }
 
-
   Future<List<Education>> getEducation() async {
     final response = await _client.get(
       _uri('/api/v1/education/'),
@@ -87,7 +86,6 @@ class ApiClient {
     return Education.fromJson(decoded);
   }
 
-
   Future<List<Experience>> getExperience() async {
     final response = await _client.get(
       _uri('/api/v1/experience/'),
@@ -117,8 +115,6 @@ class ApiClient {
     final decoded = jsonDecode(response.body) as Map<String, dynamic>;
     return Experience.fromJson(decoded);
   }
-
-
 
   Future<String> obtainToken(String username, String password) async {
     final response = await _client.post(
